@@ -4,473 +4,621 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101812">
-<title>SPORT</title>
+<meta name="theme-color" content="#fffefa">
+<title>Mon programme personnel</title>
 
 <style>
 *{box-sizing:border-box}
+:root{
+ --gold:#b58b43;
+ --gold-light:#dfc58e;
+ --black:#25231f;
+ --grey:#77736b;
+ --border:#dfd0ad;
+}
 body{
- margin:0;background:#101812;color:#f1f5f2;
- font-family:Arial,sans-serif;
+ margin:0;
+ color:var(--black);
+ font-family:Georgia,'Times New Roman',serif;
+ background:#fffefa;
+ min-height:100vh;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ opacity:.7;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-100 120 C100 160 120 40 280 90 S460 190 590 120 S800 20 950 100 S1100 170 1300 70' stroke='%23c19a55' stroke-width='2' opacity='.5'/%3E%3Cpath d='M-100 125 C100 165 120 45 280 95 S460 195 590 125 S800 25 950 105 S1100 175 1300 75' stroke='%23e3c991' stroke-width='5' opacity='.4'/%3E%3Cpath d='M-100 570 C80 490 170 650 330 570 S520 450 680 530 S890 670 1040 550 S1200 500 1350 570' stroke='%23b58b43' stroke-width='2' opacity='.4'/%3E%3Cpath d='M250 -100 C300 80 220 160 310 300 S430 470 350 620 S250 790 310 1000' stroke='%23c09a55' stroke-width='2' opacity='.4'/%3E%3Cpath d='M850 -100 C780 100 900 190 820 330 S720 510 850 660 S940 850 880 1000' stroke='%23b58b43' stroke-width='2' opacity='.4'/%3E%3Cpath d='M700 760 C850 700 920 800 1050 740 S1200 680 1300 730' stroke='%23c19a55' stroke-width='2' opacity='.4'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:cover;
+ background-position:center;
 }
 header{
- padding:25px 18px;background:#1a2920;
- border-bottom:1px solid #354c3c;
+ text-align:center;
+ padding:30px 15px 20px;
+ border-bottom:1px solid var(--border);
+ background:rgba(255,255,255,.85);
 }
-h1{margin:0;color:#83e5a0;letter-spacing:3px;font-size:30px}
-header p{color:#bdcbbf;margin-bottom:0}
-main{max-width:700px;margin:auto;padding:15px}
-.card{
- background:#1b2820;padding:16px;border-radius:15px;
- margin-bottom:14px;border:1px solid #34463a;
+h1{font-size:30px;letter-spacing:2px;font-weight:normal;margin:8px 0}
+.gold-line{width:65px;height:1px;background:var(--gold);margin:13px auto 20px}
+main{max-width:900px;margin:auto;padding:20px 14px 50px}
+.section-title{text-align:center;font-size:23px;font-weight:normal;margin:20px 0 5px}
+.calendar{display:flex;flex-direction:column;gap:15px}
+.week{
+ background:rgba(255,255,255,.9);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:15px;
+ box-shadow:0 4px 15px rgba(80,65,35,.07);
 }
-h2{font-size:19px;margin-top:0}
-h3{font-size:16px}
-small,.muted{color:#aab9ae;font-size:13px}
-button,input{font:inherit}
-button{
- background:#344c3a;color:white;border:0;
- border-radius:9px;padding:11px;cursor:pointer;
+.week-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.week-header h3{margin:0;font-size:17px;font-weight:normal}
+.week-status{color:var(--gold);font-size:11px;letter-spacing:1px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{
+ border:1px solid #e6dfd1;background:#fffefa;color:var(--black);
+ border-radius:9px;min-width:0;padding:11px 2px;cursor:pointer;text-align:center;
 }
-button:active{opacity:.7}
-.days{
- display:grid;grid-template-columns:repeat(4,1fr);gap:7px;
+.day strong{display:block;font-size:13px;font-weight:normal}
+.day small{display:block;font-family:Arial,sans-serif;font-size:9px;color:var(--grey);margin-top:5px}
+.day.active{background:var(--black);color:white;border-color:var(--gold)}
+.day.active small{color:var(--gold-light)}
+.day.completed{background:#f3ecdc;border-color:var(--gold)}
+.day.completed small{color:#94733d}
+.day.locked{opacity:.35;cursor:not-allowed;background:#e9e6df}
+.day.selected{outline:2px solid var(--gold);outline-offset:2px}
+#session{
+ display:none;margin-top:25px;background:rgba(255,255,255,.96);
+ border:1px solid var(--border);border-radius:15px;padding:20px;
+ box-shadow:0 8px 30px rgba(70,55,30,.08);
 }
-.days button.active{background:#31834c;color:white}
-.task{
- display:block;padding:11px 0;
- border-bottom:1px solid #34463a;
+.session-heading{text-align:center;padding-bottom:17px;border-bottom:1px solid var(--border)}
+.session-heading h2{font-weight:normal;font-size:25px;margin:5px 0}
+.session-heading p{color:var(--grey);font-size:12px}
+.tag{display:inline-block;padding:6px 12px;border:1px solid var(--gold);color:#94733d;border-radius:20px;font-size:11px;margin:4px}
+.content-title{font-size:18px;font-weight:normal;margin:25px 0 10px;color:#94733d}
+.item{padding:13px 0;border-bottom:1px solid #eee8dd;display:flex;gap:11px;align-items:flex-start}
+.item input[type=checkbox]{accent-color:var(--gold);width:17px;height:17px;margin-top:3px;flex-shrink:0}
+.item strong{font-weight:normal;font-size:14px}
+.item small{display:block;font-family:Arial,sans-serif;color:var(--grey);font-size:12px;margin-top:5px;line-height:1.5}
+.exercise-card{padding:13px 0;border-bottom:1px solid #eee8dd}
+.exercise-top{display:flex;gap:11px;align-items:flex-start}
+.exercise-details{flex:1}
+.exercise-details strong{font-weight:normal;font-size:14px}
+.exercise-details small{display:block;font-family:Arial,sans-serif;color:var(--grey);font-size:12px;margin-top:5px;line-height:1.5}
+.exercise-link{display:inline-block;margin-top:7px;font:12px Arial,sans-serif;color:#94733d}
+.button{
+ width:100%;padding:14px;border:1px solid var(--gold);
+ background:var(--black);color:white;letter-spacing:1px;
+ border-radius:8px;margin-top:15px;cursor:pointer;
 }
-.task input[type=checkbox]{
- margin-right:9px;accent-color:#54ce78;
+.button:disabled{opacity:.35;cursor:not-allowed}
+.reset-button{
+ background:white;color:#8b3434;border:1px solid #c99b9b;
+ padding:11px 16px;border-radius:8px;cursor:pointer;
+ font-size:11px;letter-spacing:1px;margin-top:12px;
 }
-input[type=number]{
- background:#101812;color:white;border:1px solid #526657;
- border-radius:8px;padding:10px;width:100%;margin:7px 0;
+.notice{
+ padding:13px;background:#f7f2e7;border-left:3px solid var(--gold);
+ font-family:Arial,sans-serif;font-size:12px;line-height:1.6;margin-top:15px;
 }
-.progress{
- height:9px;background:#35433a;
- border-radius:10px;overflow:hidden;margin-top:12px;
+input[type=number],textarea,select{
+ width:100%;padding:11px;border:1px solid var(--border);
+ border-radius:7px;background:#fffefa;color:var(--black);
+ margin-top:7px;font-family:Arial,sans-serif;
 }
-.bar{height:100%;background:#55ce7b;width:0%}
-details{
- background:#202f25;border:1px solid #3a5040;
- border-radius:12px;margin-bottom:12px;overflow:hidden;
+.review{display:none;margin-top:20px;padding-top:15px;border-top:1px solid var(--border)}
+.review label{display:block;margin-top:13px;font-size:13px}
+#final{display:none;text-align:center;padding:25px;background:white;border:1px solid var(--gold);border-radius:13px;margin-top:25px}
+.progress{height:5px;background:#e9e2d5;border-radius:10px;margin:10px 0;overflow:hidden}
+.progress-bar{height:100%;background:var(--gold);width:0%;transition:width .3s}
+@media(max-width:480px){
+ h1{font-size:26px}
+ .week{padding:10px}
+ .days{gap:4px}
+ .day{padding:10px 1px}
+ .day strong{font-size:11px}
+ .day small{font-size:8px}
+ #session{padding:15px}
 }
-summary{
- padding:16px;cursor:pointer;font-weight:bold;
- list-style:none;display:flex;justify-content:space-between;
- align-items:center;
-}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"＋";color:#83e5a0;font-size:19px}
-details[open]>summary::after{content:"−"}
-.content{padding:0 15px 15px}
-.exercise{
- padding:12px 0;border-bottom:1px solid #34463a;
-}
-.exercise label{display:block;margin-bottom:7px}
-.exercise input{max-width:150px}
-.meal{
- padding:12px 0;border-bottom:1px solid #34463a;
-}
-.meal strong{color:#8ee5a1}
-.tag{
- display:inline-block;background:#304b37;
- padding:5px 9px;border-radius:20px;
- font-size:12px;color:#a6e9b5;
-}
-footer{text-align:center;padding:20px;color:#91a397}
 </style>
 </head>
 
 <body>
-
 <header>
-<h1>SPORT 💪</h1>
-<p>Ton programme sportif personnel</p>
-<small>12 semaines • Musculation • Nutrition • Progression</small>
+ <h1>Mon programme</h1>
+ <div class="gold-line"></div>
+ <div style="font-size:12px;color:#77736b">PROGRAMME PERSONNEL · 12 SEMAINES</div>
+ <button class="reset-button" onclick="resetProgram()">RÉINITIALISER LE PROGRAMME</button>
 </header>
 
 <main>
+<h2 class="section-title">Mon calendrier</h2>
+<p style="text-align:center;color:#77736b;font-size:12px">
+ 84 jours pour apprendre, progresser et construire de bonnes habitudes.
+</p>
 
-<!-- OBJECTIF -->
-<details open>
-<summary>🎯 Mon objectif</summary>
-<div class="content">
-<p>Départ : <strong>59 kg</strong></p>
-<p>Objectif indicatif à 12 semaines : environ 60 à 62 kg.</p>
-<label>Mon poids actuel (kg)</label>
-<input id="currentWeight" type="number" step=".1" value="59">
-<button onclick="saveCurrentWeight()">Enregistrer</button>
-<p id="weightMessage" class="muted"></p>
-</div>
-</details>
+<div class="progress"><div class="progress-bar" id="globalProgress"></div></div>
+<p id="progressText" style="text-align:center;font-size:11px;color:#94733d"></p>
 
-<!-- PLANNING -->
-<details open>
-<summary>📅 Mon planning sportif</summary>
-<div class="content">
-<div class="days" id="days"></div>
-<div class="card" style="margin-top:15px">
-<h2 id="dayTitle"></h2>
-<span class="tag" id="dayTime"></span>
-<div id="tasks"></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<p id="count" class="muted"></p>
-<p id="dayAdvice" class="muted"></p>
-</div>
-</div>
-</details>
+<div class="calendar" id="calendar"></div>
 
-<!-- NUTRITION -->
-<details open>
-<summary>🍽️ Mon alimentation</summary>
-<div class="content">
-<p class="muted">Sélectionne une journée pour consulter ton menu et les horaires.</p>
-<div class="days" id="mealDays"></div>
-<div class="card" style="margin-top:15px">
-<h3 id="mealTitle"></h3>
-<div id="meals"></div>
-</div>
-</div>
-</details>
+<section id="session">
+ <div class="session-heading">
+  <h2 id="sessionTitle"></h2>
+  <p id="sessionDate"></p>
+  <span class="tag" id="sessionTime"></span>
+  <span class="tag" id="sessionType"></span>
+ </div>
 
-<!-- POIDS -->
-<details>
-<summary>📈 Mon évolution sur 12 semaines</summary>
-<div class="content">
-<p class="muted">Pèse-toi le matin, dans des conditions similaires. Note ta moyenne hebdomadaire si possible.</p>
-<div id="weeks"></div>
-</div>
-</details>
+ <div class="notice" id="advice"></div>
 
-<!-- CHARGES -->
-<details>
-<summary>🏋️ Mes charges aux haltères</summary>
-<div class="content">
-<p class="muted">Note les charges utilisées pour suivre tes progrès. Les charges sont à choisir selon ton niveau et ta technique.</p>
-<div id="loads"></div>
-</div>
-</details>
+ <h3 class="content-title">01 — Entraînement</h3>
+ <p id="progressionText" style="font:12px Arial,sans-serif;color:#77736b"></p>
+ <div id="exercises"></div>
 
-<!-- HABITUDES -->
-<details>
-<summary>🌙 Mes habitudes quotidiennes</summary>
-<div class="content" id="habits"></div>
-</details>
+ <h3 class="content-title">02 — Nutrition</h3>
+ <p style="font-size:12px;color:#77736b;font-family:Arial">
+ Des idées de repas variés et équilibrés. Adapte les quantités à ta faim et à tes besoins. Aucun aliment n'est interdit.
+ </p>
+ <div id="food"></div>
 
-<!-- CONSEILS -->
-<details>
-<summary>💡 Mes conseils de progression</summary>
-<div class="content">
-<h3>Musculation</h3>
-<p>Privilégie une technique propre. Garde environ 2 répétitions en réserve au début.</p>
-<p>Quand tu atteins facilement le haut de ta fourchette de répétitions, augmente légèrement la charge.</p>
+ <h3 class="content-title">03 — Récupération</h3>
+ <div id="recovery"></div>
 
-<h3>Nutrition</h3>
-<p>Mange suffisamment pour accompagner ta prise de muscle. Vise des repas complets, avec protéines, féculents, fruits et légumes.</p>
+ <button class="button" id="validateDay" onclick="validateDay()">VALIDER MA JOURNÉE</button>
+ <p id="dayMessage" style="text-align:center;font-size:12px;color:#94733d"></p>
 
-<h3>Récupération</h3>
-<p>Essaie de dormir 8 à 9 heures. Ne force pas si tu ressens une douleur inhabituelle ou une fatigue importante.</p>
-</div>
-</details>
+ <div class="review" id="review">
+  <h3 class="content-title">Bilan de la semaine</h3>
+  <p style="font-size:12px;color:#77736b">Fais le point sur ta semaine avant de débloquer la suivante.</p>
+  <label>Poids (facultatif)</label>
+  <input type="number" id="weight" step=".1" placeholder="Facultatif">
+  <label>Comment s'est passée ta semaine ?</label>
+  <select id="energy">
+   <option value="">Choisir</option>
+   <option>Très bien</option>
+   <option>Bien</option>
+   <option>Moyennement</option>
+   <option>Fatigue importante</option>
+  </select>
+  <label>Mes remarques</label>
+  <textarea id="notes" rows="3" placeholder="Mes progrès, mes sensations, mes difficultés..."></textarea>
+  <button class="button" onclick="finishWeek()">TERMINER LA SEMAINE</button>
+  <p id="reviewMessage" style="font-size:12px;text-align:center;color:#94733d"></p>
+ </div>
+</section>
 
+<section id="final">
+ <h2 style="font-weight:normal">12 semaines accomplies</h2>
+ <div class="gold-line"></div>
+ <p id="finalStats" style="font-size:13px;line-height:1.8"></p>
+ <button class="button" onclick="exportData()">EXPORTER MON BILAN</button>
+</section>
 </main>
 
-<footer>
-SPORT 💪 • Ta progression commence maintenant.
-</footer>
-
 <script>
+const days=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
 
-// SAUVEGARDE
-let data={};
+/*
+Les charges ne sont pas imposées automatiquement.
+Elles doivent être choisies avec un encadrant selon l'exercice
+et la maîtrise technique. La progression du programme porte
+sur les séries et les répétitions.
+*/
+
+const sessions=[
+{
+ title:"Pectoraux + triceps",
+ time:"20h15 – 21h05",
+ type:"Haut du corps",
+ advice:"Garde le dos stable et contrôle chaque répétition. Arrête si un mouvement provoque une douleur.",
+ ex:[
+  {name:"Développé couché avec haltères au sol",kind:"haltères",desc:"Allongé sur le dos, un haltère dans chaque main. Pousse les haltères vers le plafond puis redescends lentement.",search:"Dumbbell floor press"},
+  {name:"Pompes classiques",kind:"corps",desc:"Mains au sol légèrement plus larges que les épaules. Garde le corps aligné et rapproche la poitrine du sol.",search:"Push up exercise"},
+  {name:"Pull-over avec un haltère",kind:"haltère",desc:"Allongé sur le dos, tiens un haltère à deux mains au-dessus de la poitrine. Descends doucement derrière la tête sans cambrer le dos.",search:"Dumbbell pullover"},
+  {name:"Extension triceps avec haltère",kind:"haltère",desc:"Assis ou debout, tiens un haltère à deux mains au-dessus de la tête. Plie les coudes puis tends les bras.",search:"Overhead dumbbell triceps extension"}
+ ]
+},
+{
+ title:"Tennis + mobilité",
+ time:"16h45 – 17h15",
+ type:"Activité légère",
+ advice:"Le tennis est l'activité principale du jour. La mobilité doit rester douce.",
+ ex:[
+  {name:"Cercles d'épaules",kind:"corps",desc:"Effectue des cercles lents avec les épaules vers l'avant puis vers l'arrière.",search:"Shoulder circles mobility"},
+  {name:"Dead bug",kind:"corps",desc:"Allongé sur le dos, tends lentement un bras et la jambe opposée en gardant le bas du dos stable.",search:"Dead bug exercise"},
+  {name:"Mobilité des hanches",kind:"corps",desc:"Effectue des mouvements contrôlés pour mobiliser les hanches sans forcer.",search:"Hip mobility routine"},
+  {name:"Tennis",kind:"sport",desc:"Séance de tennis habituelle.",search:""}
+ ]
+},
+{
+ title:"Dos + biceps",
+ time:"14h30 – 15h30",
+ type:"Haut du corps",
+ advice:"Garde le dos droit et évite de donner de l'élan avec le corps.",
+ ex:[
+  {name:"Rowing un bras avec haltère",kind:"haltère",desc:"Une main en appui sur un support stable. Tire l'haltère vers la hanche en gardant le dos droit.",search:"One arm dumbbell row"},
+  {name:"Oiseau avec haltères",kind:"haltères",desc:"Buste légèrement penché, bras presque tendus. Écarte les bras sur les côtés avec une charge très légère.",search:"Dumbbell reverse fly"},
+  {name:"Curl biceps avec haltères",kind:"haltères",desc:"Bras le long du corps, paumes vers l'avant. Plie les coudes sans balancer le buste.",search:"Dumbbell biceps curl"},
+  {name:"Curl marteau",kind:"haltères",desc:"Même mouvement que le curl classique, mais les paumes restent face à face.",search:"Dumbbell hammer curl"},
+  {name:"Bird-dog",kind:"corps",desc:"À quatre pattes, tends le bras et la jambe opposés en gardant le bassin stable.",search:"Bird dog exercise"}
+ ]
+},
+{
+ title:"SSA",
+ time:"20h – 21h30",
+ type:"Activité encadrée",
+ advice:"Suis les consignes de ton encadrant. Pas de musculation supplémentaire nécessaire.",
+ ex:[
+  {name:"Séance SSA",kind:"sport",desc:"Suivre le programme et les consignes de l'encadrant.",search:""},
+  {name:"Retour au calme",kind:"corps",desc:"Quelques minutes de marche et de mobilité douce.",search:""}
+ ]
+},
+{
+ title:"Jambes + tronc",
+ time:"19h – 20h",
+ type:"Bas du corps",
+ advice:"Effectue les mouvements lentement. Ne cherche pas à augmenter la charge si la technique n'est pas maîtrisée.",
+ ex:[
+  {name:"Goblet squat avec haltère",kind:"haltère",desc:"Tiens un haltère contre la poitrine. Descends en pliant les genoux et les hanches, puis remonte.",search:"Goblet squat"},
+  {name:"Soulevé de terre roumain avec haltères",kind:"haltères",desc:"Haltères devant les cuisses, genoux légèrement fléchis. Recule les hanches en gardant le dos neutre, puis redresse-toi.",search:"Dumbbell Romanian deadlift"},
+  {name:"Fentes arrière au poids du corps",kind:"corps",desc:"Recule un pied, fléchis les deux genoux dans une amplitude confortable, puis reviens debout.",search:"Reverse lunge exercise"},
+  {name:"Pont fessier",kind:"corps",desc:"Allongé sur le dos, pieds au sol. Pousse dans les pieds pour soulever le bassin puis redescends.",search:"Glute bridge exercise"},
+  {name:"Montées sur pointes",kind:"corps",desc:"Debout, monte sur la pointe des pieds puis redescends lentement.",search:"Standing calf raise"}
+ ]
+},
+{
+ title:"Natation",
+ time:"Matin",
+ type:"Endurance",
+ advice:"La natation est ton activité principale. Adapte la séance à ton énergie et aux consignes données.",
+ ex:[
+  {name:"Natation",kind:"sport",desc:"Séance selon ton programme habituel et les consignes de l'encadrant.",search:""},
+  {name:"Mobilité douce",kind:"corps",desc:"Quelques mouvements tranquilles après la séance si tu en as envie.",search:"Gentle mobility routine"}
+ ]
+},
+{
+ title:"Repos",
+ time:"Toute la journée",
+ type:"Récupération",
+ advice:"Le repos fait partie du programme. Il n'est pas nécessaire de faire une séance de remplacement.",
+ ex:[
+  {name:"Repos",kind:"repos",desc:"Récupération et activités habituelles.",search:""},
+  {name:"Préparer la semaine",kind:"repos",desc:"Organiser tranquillement tes affaires et ton planning.",search:""}
+ ]
+}
+];
+
+const foods=[
+[
+["Petit-déjeuner","Pain ou flocons d'avoine, lait ou yaourt, fruit et œufs ou autre protéine."],
+["Déjeuner","Poulet, poisson, tofu ou lentilles avec riz et légumes."],
+["Collation","Fruit, yaourt, tartine ou fruits à coque selon la faim."],
+["Dîner","Un plat complet avec féculents, protéines et légumes."]
+],
+[
+["Petit-déjeuner","Pain, yaourt, fruit et œufs."],
+["Déjeuner","Pâtes, poulet ou tofu et légumes."],
+["Avant tennis","Banane, tartine ou yaourt selon la faim."],
+["Dîner","Riz, saumon ou légumineuses et légumes."]
+],
+[
+["Petit-déjeuner","Avoine ou pain, lait et fruits."],
+["Déjeuner","Riz, viande, poisson ou tofu et légumes."],
+["Collation","Fromage blanc ou yaourt et fruit."],
+["Dîner","Omelette ou alternative végétale, pommes de terre et légumes."]
+],
+[
+["Petit-déjeuner","Pain ou avoine, lait et fruit."],
+["Déjeuner","Poulet, pâtes et légumes."],
+["Collation","Yaourt et fruit."],
+["Avant SSA","Sandwich complet ou collation habituelle."],
+["Dîner","Un repas complet après l'activité."]
+],
+[
+["Petit-déjeuner","Avoine, lait, fruit et œufs ou alternative."],
+["Déjeuner","Riz, poulet ou tofu et légumes."],
+["Collation","Tartine, fruit et yaourt si faim."],
+["Dîner","Pâtes, poisson ou légumineuses et légumes."]
+],
+[
+["Avant piscine","Fruit ou tartine si besoin."],
+["Après piscine","Pain, œufs ou yaourt et fruit."],
+["Déjeuner","Pâtes, viande, tofu ou lentilles et légumes."],
+["Collation","Smoothie maison ou yaourt et tartines."],
+["Dîner","Poisson ou tofu, pommes de terre et légumes."]
+],
+[
+["Petit-déjeuner","Pain, œufs ou yaourt et fruit."],
+["Déjeuner","Poulet ou tofu, riz et légumes."],
+["Collation","Fromage blanc et fruits."],
+["Dîner","Omelette ou légumineuses, pain complet et salade."]
+]
+];
+
+const habits=[
+"Boire régulièrement",
+"Manger suffisamment et varié",
+"Prendre du repos si nécessaire",
+"Avoir un sommeil régulier"
+];
+
+let data={days:{},weeks:{},reviews:{}};
 try{
- data=JSON.parse(localStorage.getItem("sport")||"{}");
-}catch(e){data={};}
+ const saved=JSON.parse(localStorage.getItem("athena12")||"null");
+ if(saved)data=saved;
+}catch(e){}
+
+let currentWeek=1;
+let currentDay=0;
 
 function save(){
- localStorage.setItem("sport",JSON.stringify(data));
+ localStorage.setItem("athena12",JSON.stringify(data));
 }
 
-// PLANNING SPORTIF
-const plan={
-"Lundi":{
-time:"20h15 – 21h05",
-name:"Pectoraux + triceps",
-advice:"Tu manges de 19h à 20h. Prends le temps de digérer.",
-tasks:[
-"Pompes : 3 × 8-12",
-"Développé au sol : 3 × 10",
-"Écartés au sol : 2 × 12",
-"Extensions triceps : 3 × 12",
-"Gainage : 3 × 30 secondes"
-]},
-"Mardi":{
-time:"16h45 – 17h15",
-name:"Séance légère + tennis",
-advice:"Garde de l'énergie pour ton tennis de 19h15 à 20h30.",
-tasks:[
-"Pompes faciles : 2 × 8",
-"Gainage : 2 × 30 secondes",
-"Dead bug : 2 × 10",
-"Mobilité des épaules : 5 minutes",
-"Tennis : 19h15 – 20h30"
-]},
-"Mercredi":{
-time:"14h30 – 15h30",
-name:"Dos + biceps",
-advice:"Concentre-toi sur la qualité de tes mouvements.",
-tasks:[
-"Rowing haltère : 3 × 12",
-"Rowing un bras : 3 × 10",
-"Curl biceps : 3 × 12",
-"Curl marteau : 2 × 12",
-"Superman : 2 × 12"
-]},
-"Jeudi":{
-time:"20h – 21h30",
-name:"SSA",
-advice:"Pas de musculation supplémentaire. Pense à récupérer.",
-tasks:[
-"Participer à la séance SSA",
-"Bien s'hydrater",
-"Repas après la séance"
-]},
-"Vendredi":{
-time:"19h – 20h",
-name:"Jambes + abdos",
-advice:"Si tu es fatigué du SSA, réduis la séance.",
-tasks:[
-"Squats : 3 × 12",
-"Fentes : 3 × 10 par jambe",
-"Pont fessier : 3 × 15",
-"Mollets : 3 × 15",
-"Crunch : 3 × 15"
-]},
-"Samedi":{
-time:"Après-midi",
-name:"Épaules + bras",
-advice:"Natation le matin. Fais cette séance si tu as bien récupéré.",
-tasks:[
-"Développé épaules : 3 × 10",
-"Élévations latérales : 3 × 12",
-"Oiseau : 2 × 12",
-"Curl biceps : 2 × 12",
-"Extensions triceps : 2 × 12"
-]},
-"Dimanche":{
-time:"Repos",
-name:"Récupération complète",
-advice:"Le repos fait partie de la progression.",
-tasks:[
-"Repos",
-"Préparer les repas",
-"Préparer les affaires de sport"
-]}
-};
+function dayKey(w,d){return "w"+w+"d"+d}
 
-let selected="Lundi";
+function getDay(w,d){
+ const k=dayKey(w,d);
+ if(!data.days[k])data.days[k]={done:false,ex:{},food:{},habits:{}};
+ return data.days[k];
+}
 
-function selectDay(d){
- selected=d;
- renderDays();
+function isWeekUnlocked(w){
+ if(w===1)return true;
+ return !!data.weeks[w-1];
+}
 
- document.getElementById("dayTitle").textContent=
- d+" – "+plan[d].name;
+function isDayUnlocked(w,d){
+ if(!isWeekUnlocked(w))return false;
+ if(d===0)return true;
+ return !!getDay(w,d-1).done;
+}
 
- document.getElementById("dayTime").textContent=
- plan[d].time;
+function weekDone(w){
+ return days.every((_,d)=>getDay(w,d).done);
+}
 
- document.getElementById("dayAdvice").textContent=
- plan[d].advice;
+function getProgression(){
+ if(currentWeek<=4){
+  return {
+   title:"Semaines 1 à 4 — Apprentissage",
+   sets:2,reps:"8 à 10 répétitions",
+   note:"Apprends les mouvements avec une résistance faible ou sans charge. La priorité est la technique."
+  };
+ }
+ if(currentWeek<=8){
+  return {
+   title:"Semaines 5 à 8 — Consolidation",
+   sets:2,reps:"10 à 12 répétitions",
+   note:"Garde une exécution contrôlée. Tu peux progresser uniquement si les mouvements sont bien maîtrisés."
+  };
+ }
+ return {
+  title:"Semaines 9 à 12 — Progression",
+  sets:3,reps:"8 à 12 répétitions",
+  note:"Une troisième série peut être ajoutée si tu récupères bien et que la technique reste correcte."
+ };
+}
 
- document.getElementById("tasks").innerHTML=
- plan[d].tasks.map((t,i)=>{
- let key="task_"+d+"_"+i;
- return `<label class="task">
- <input type="checkbox" ${data[key]?"checked":""}
- onchange="toggleTask('${key}',this.checked)">
- ${t}
- </label>`;
+function renderCalendar(){
+ const calendar=document.getElementById("calendar");
+ calendar.innerHTML="";
+ let total=0;
+
+ for(let w=1;w<=12;w++){
+  if(data.weeks[w])total++;
+  const unlocked=isWeekUnlocked(w);
+  const container=document.createElement("div");
+  container.className="week";
+
+  const heading=document.createElement("div");
+  heading.className="week-header";
+  heading.innerHTML=`
+   <h3>Semaine ${w}</h3>
+   <span class="week-status">
+   ${data.weeks[w]?"TERMINÉE ✓":unlocked?"EN COURS":"🔒 VERROUILLÉE"}
+   </span>`;
+  container.appendChild(heading);
+
+  const grid=document.createElement("div");
+  grid.className="days";
+
+  days.forEach((name,d)=>{
+   const btn=document.createElement("button");
+   btn.className="day";
+   const dayData=getDay(w,d);
+
+   if(!unlocked || !isDayUnlocked(w,d)){
+    btn.classList.add("locked");
+    btn.disabled=true;
+   }else{
+    btn.classList.add("active");
+   }
+
+   if(dayData.done)btn.classList.add("completed");
+   if(w===currentWeek && d===currentDay)btn.classList.add("selected");
+
+   btn.innerHTML=`
+    <strong>${name.slice(0,3)}</strong>
+    <small>${dayData.done?"✓":(!isDayUnlocked(w,d)?"🔒":d+1)}</small>`;
+
+   btn.onclick=()=>openDay(w,d);
+   grid.appendChild(btn);
+  });
+
+  container.appendChild(grid);
+  calendar.appendChild(container);
+ }
+
+ document.getElementById("globalProgress").style.width=(total/12*100)+"%";
+ document.getElementById("progressText").textContent=total+" / 12 SEMAINES TERMINÉES";
+}
+
+function openDay(w,d){
+ if(!isDayUnlocked(w,d))return;
+ currentWeek=w;
+ currentDay=d;
+ renderCalendar();
+ renderSession();
+ const section=document.getElementById("session");
+ section.style.display="block";
+ section.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function renderSession(){
+ const s=sessions[currentDay];
+ const d=getDay(currentWeek,currentDay);
+ const p=getProgression();
+
+ document.getElementById("sessionTitle").textContent=s.title;
+ document.getElementById("sessionDate").textContent="SEMAINE "+currentWeek+" · "+days[currentDay].toUpperCase();
+ document.getElementById("sessionTime").textContent=s.time;
+ document.getElementById("sessionType").textContent=s.type;
+ document.getElementById("advice").textContent=s.advice;
+ document.getElementById("progressionText").textContent=
+  p.title+" — "+p.sets+" séries de "+p.reps+". "+p.note;
+
+ document.getElementById("exercises").innerHTML=s.ex.map((ex,i)=>{
+  let details="";
+  if(ex.kind==="haltère" || ex.kind==="haltères"){
+   details=`<small>Charge : légère, à faire valider avec un encadrant. Ne l'augmente que lorsque le mouvement est parfaitement maîtrisé.</small>`;
+  }
+  let link=ex.search
+   ?`<a class="exercise-link" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(ex.search)}">Voir le mouvement</a>`
+   :"";
+  return `
+   <div class="exercise-card">
+    <div class="exercise-top">
+     <input type="checkbox" ${d.ex[i]?"checked":""}
+      onchange="checkItem('ex',${i},this.checked)">
+     <div class="exercise-details">
+      <strong>${ex.name}</strong>
+      <small>${ex.desc}</small>
+      ${ex.kind==="haltère" || ex.kind==="haltères"
+       ?`<small>${p.sets} séries · ${p.reps}</small>`
+       :""}
+      ${details}
+      ${link}
+     </div>
+    </div>
+   </div>`;
  }).join("");
 
- updateProgress();
+ document.getElementById("food").innerHTML=foods[currentDay].map((f,i)=>`
+  <label class="item">
+   <input type="checkbox" ${d.food[i]?"checked":""}
+    onchange="checkItem('food',${i},this.checked)">
+   <span><strong>${f[0]}</strong><small>${f[1]}</small></span>
+  </label>`).join("");
+
+ document.getElementById("recovery").innerHTML=habits.map((h,i)=>`
+  <label class="item">
+   <input type="checkbox" ${d.habits[i]?"checked":""}
+    onchange="checkItem('habits',${i},this.checked)">
+   <strong>${h}</strong>
+  </label>`).join("");
+
+ document.getElementById("dayMessage").textContent=d.done?"JOURNÉE VALIDÉE ✓":"";
+ document.getElementById("validateDay").textContent=d.done?"JOURNÉE VALIDÉE ✓":"VALIDER MA JOURNÉE";
+ document.getElementById("validateDay").disabled=d.done;
+
+ document.getElementById("review").style.display=
+  currentDay===6 && weekDone(currentWeek)?"block":"none";
+ loadReview();
 }
 
-function renderDays(){
- document.getElementById("days").innerHTML=
- Object.keys(plan).map(d=>
- `<button class="${d===selected?'active':''}"
- onclick="selectDay('${d}')">${d.slice(0,3)}</button>`
- ).join("");
-}
-
-function toggleTask(k,v){
- data[k]=v;
+function checkItem(type,i,value){
+ getDay(currentWeek,currentDay)[type][i]=value;
  save();
- updateProgress();
 }
 
-function updateProgress(){
- let total=plan[selected].tasks.length;
- let done=plan[selected].tasks.filter((_,i)=>
- data["task_"+selected+"_"+i]).length;
-
- document.getElementById("bar").style.width=
- (done/total*100)+"%";
-
- document.getElementById("count").textContent=
- done+" / "+total+" exercices réalisés";
-}
-
-// MENUS ALIMENTAIRES
-const mealPlans={
-"Lundi":[
-["07h00","Petit-déjeuner","Flocons d'avoine, lait, banane et 2 œufs."],
-["12h00","Déjeuner","Poulet, riz, légumes et yaourt."],
-["16h30","Collation","Fromage blanc et amandes."],
-["19h00","Dîner","Poisson, pommes de terre et légumes."],
-["Après sport","Collation facultative","Lait ou fromage blanc si faim."]
-],
-"Mardi":[
-["07h00","Petit-déjeuner","Pain complet, œufs et fruit."],
-["12h00","Déjeuner","Pâtes, poulet et légumes."],
-["16h30","Avant tennis","Banane, yaourt et tartines."],
-["20h45","Dîner","Riz, saumon et légumes."]
-],
-"Mercredi":[
-["07h00","Petit-déjeuner","Avoine, lait et fruits."],
-["12h30","Déjeuner","Riz, viande et légumes."],
-["16h00","Collation","Fromage blanc et banane."],
-["19h30","Dîner","Omelette, pommes de terre et légumes."]
-],
-"Jeudi":[
-["07h00","Petit-déjeuner","Avoine, lait et œufs."],
-["12h00","Déjeuner","Poulet, pâtes et légumes."],
-["16h30","Collation","Yaourt et fruits."],
-["18h30","Avant SSA","Sandwich complet et fruit."],
-["21h45","Après SSA","Riz, œufs et légumes."]
-],
-"Vendredi":[
-["07h00","Petit-déjeuner","Avoine, lait, banane et œufs."],
-["12h00","Déjeuner","Riz, poulet et légumes."],
-["16h30","Collation","Fromage blanc et amandes."],
-["20h15","Dîner","Pâtes, poisson et légumes."]
-],
-"Samedi":[
-["Avant piscine","Petit apport","Banane et eau si besoin."],
-["Après piscine","Petit-déjeuner","Œufs, pain complet et yaourt."],
-["12h30","Déjeuner","Pâtes, viande et légumes."],
-["16h00","Collation","Smoothie maison et tartines."],
-["19h30","Dîner","Saumon, pommes de terre et légumes."]
-],
-"Dimanche":[
-["08h30","Petit-déjeuner","Pain complet, œufs et fruit."],
-["12h30","Déjeuner","Poulet, riz et légumes."],
-["16h00","Collation","Fromage blanc et fruits."],
-["19h30","Dîner","Omelette, pain complet et salade."]
-]
-};
-
-function renderMeals(d){
- document.getElementById("mealTitle").textContent=
- "Menu du "+d;
-
- document.getElementById("meals").innerHTML=
- mealPlans[d].map(m=>`
- <div class="meal">
- <strong>${m[0]} — ${m[1]}</strong>
- <p class="muted">${m[2]}</p>
- </div>
- `).join("");
-}
-
-document.getElementById("mealDays").innerHTML=
- Object.keys(mealPlans).map(d=>
- `<button onclick="renderMeals('${d}')">${d.slice(0,3)}</button>`
- ).join("");
-
-// SUIVI DU POIDS
-function renderWeeks(){
- document.getElementById("weeks").innerHTML=
- Array.from({length:12},(_,i)=>`
- <div class="exercise">
- <label><strong>Semaine ${i+1}</strong></label>
- <input type="number" step=".1"
- placeholder="Poids moyen en kg"
- value="${data["week"+i]||""}"
- onchange="data['week${i}']=this.value;save()">
- </div>
- `).join("");
-}
-
-// SUIVI DES CHARGES
-const exercises=[
-"Développé au sol",
-"Rowing haltère",
-"Curl biceps",
-"Curl marteau",
-"Développé épaules",
-"Élévations latérales",
-"Extensions triceps"
-];
-
-function renderLoads(){
- document.getElementById("loads").innerHTML=
- exercises.map((ex,i)=>`
- <div class="exercise">
- <label><strong>${ex}</strong></label>
- <small>Charge utilisée (kg par haltère)</small>
- <input type="number" step=".5"
- placeholder="Ex : 4"
- value="${data['load'+i]||''}"
- onchange="data['load${i}']=this.value;save()">
- </div>
- `).join("");
-}
-
-// HABITUDES
-const habits=[
-"Dormir 8 à 9 heures",
-"Manger suffisamment",
-"Boire régulièrement",
-"Bien récupérer"
-];
-
-function renderHabits(){
- document.getElementById("habits").innerHTML=
- habits.map((h,i)=>`
- <label class="task">
- <input type="checkbox"
- ${data["habit"+i]?"checked":""}
- onchange="data['habit${i}']=this.checked;save()">
- ${h}
- </label>
- `).join("");
-}
-
-// POIDS ACTUEL
-function saveCurrentWeight(){
- let v=document.getElementById("currentWeight").value;
- data.currentWeight=v;
+function validateDay(){
+ const d=getDay(currentWeek,currentDay);
+ d.done=true;
  save();
- document.getElementById("weightMessage").textContent=
- "Poids enregistré : "+v+" kg";
+ renderCalendar();
+ renderSession();
+
+ document.getElementById("dayMessage").textContent=
+  currentDay<6
+  ?"Journée validée ! Le prochain jour est maintenant disponible."
+  :"Bravo ! Ta semaine est prête pour son bilan.";
 }
 
-// INITIALISATION
-document.getElementById("currentWeight").value=
- data.currentWeight||59;
+function loadReview(){
+ const r=data.reviews[currentWeek]||{};
+ document.getElementById("weight").value=r.weight||"";
+ document.getElementById("energy").value=r.energy||"";
+ document.getElementById("notes").value=r.notes||"";
+}
 
-renderDays();
-selectDay("Lundi");
-renderMeals("Lundi");
-renderWeeks();
-renderLoads();
-renderHabits();
+function finishWeek(){
+ if(!weekDone(currentWeek)){
+  document.getElementById("reviewMessage").textContent="Termine d'abord les 7 journées.";
+  return;
+ }
 
+ data.reviews[currentWeek]={
+  weight:document.getElementById("weight").value,
+  energy:document.getElementById("energy").value,
+  notes:document.getElementById("notes").value
+ };
+
+ data.weeks[currentWeek]=true;
+ save();
+ renderCalendar();
+
+ if(currentWeek===12){
+  showFinal();
+ }else{
+  document.getElementById("reviewMessage").textContent=
+   "SEMAINE VALIDÉE ✓ La semaine suivante est débloquée.";
+ }
+}
+
+function showFinal(){
+ let completed=0;
+ for(let w=1;w<=12;w++)if(data.weeks[w])completed++;
+
+ document.getElementById("final").style.display="block";
+ document.getElementById("finalStats").textContent=
+  completed+" semaines terminées sur 12. Tu as franchi une première étape de ton parcours sportif.";
+
+ document.getElementById("final").scrollIntoView({behavior:"smooth"});
+}
+
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="bilan-12-semaines.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function resetProgram(){
+ const confirmation=confirm(
+  "Attention : cette action va effacer toutes les journées cochées, les semaines terminées et les bilans enregistrés. Veux-tu vraiment tout réinitialiser ?"
+ );
+ if(!confirmation)return;
+
+ localStorage.removeItem("athena12");
+ data={days:{},weeks:{},reviews:{}};
+ currentWeek=1;
+ currentDay=0;
+
+ document.getElementById("session").style.display="none";
+ document.getElementById("final").style.display="none";
+
+ renderCalendar();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+renderCalendar();
 </script>
 </body>
 </html>
