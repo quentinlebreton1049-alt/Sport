@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPORT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101318;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:#1b222c}
+h1{margin:0;color:#8ee5a1;letter-spacing:2px}
+small{color:#aab3bf}
+main{padding:16px;max-width:650px;margin:auto}
+.card{background:#202833;padding:16px;border-radius:15px;margin-bottom:14px}
+button,input{font:inherit}
+button{background:#344353;color:white;border:0;border-radius:9px;padding:10px;cursor:pointer}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.days button.active{background:#27864c}
+h2{font-size:19px}
+.task{display:block;padding:11px 0;border-bottom:1px solid #39424e}
+.task input{margin-right:9px;accent-color:#42c875}
+input[type=number]{background:#101820;color:white;border:1px solid #526171;border-radius:7px;padding:9px;width:100%;margin:7px 0}
+.progress{height:9px;background:#3a424c;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:#48c879;width:0}
+.muted{color:#b4bdc8;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>SPORT 💪</h1>
+<p>Ton programme sportif personnel</p>
+<small>12 semaines • Musculation • Nutrition • Suivi</small>
+</header>
+<main>
+<div class="card">
+<h2>Mon objectif</h2>
+<p>Départ : 59 kg</p>
+<p>Premier objectif : 60,2 à 62 kg en 12 semaines</p>
+<label>Mon poids actuel (kg)</label>
+<input id="weight" type="number" step=".1" value="59">
+<button onclick="saveWeight()">Enregistrer mon poids</button>
+<p id="weightMsg" class="muted"></p>
+</div>
+
+<div class="card">
+<h2>Mon planning</h2>
+<div class="days" id="days"></div>
+</div>
+
+<div class="card">
+<h2 id="dayTitle"></h2>
+<p id="time" class="muted"></p>
+<div id="tasks"></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="count" class="muted"></p>
+</div>
+
+<div class="card">
+<h2>🍽️ Mes repas</h2>
+<div id="meals"></div>
+</div>
+
+<div class="card">
+<h2>📈 Mon suivi du poids</h2>
+<p class="muted">Note ton poids moyen du matin chaque semaine.</p>
+<div id="weeks"></div>
+</div>
+
+<div class="card">
+<h2>Mes habitudes</h2>
+<div id="habits"></div>
+</div>
+</main>
+<script>
+const plan={
+"Lundi":["20h15 – 21h05","Pectoraux + triceps",[
+"Pompes : 3 × 8-12",
+"Développé au sol : 3 × 10",
+"Écartés au sol : 2 × 12",
+"Extensions triceps : 3 × 12",
+"Gainage : 3 × 30 secondes"]],
+"Mardi":["16h45 – 17h15","Séance légère avant tennis",[
+"Pompes faciles : 2 × 8",
+"Gainage : 2 × 30 secondes",
+"Dead bug : 2 × 10",
+"Mobilité des épaules : 5 minutes",
+"Tennis : 19h15 – 20h30"]],
+"Mercredi":["14h30 – 15h30","Dos + biceps",[
+"Rowing haltère : 3 × 12",
+"Rowing un bras : 3 × 10",
+"Curl biceps : 3 × 12",
+"Curl marteau : 2 × 12",
+"Superman : 2 × 12"]],
+"Jeudi":["20h – 21h30","SSA",[
+"Participer à la séance de SSA",
+"Bien s'hydrater",
+"Prendre un repas après la séance"]],
+"Vendredi":["19h – 20h","Jambes + abdos",[
+"Squats : 3 × 12",
+"Fentes : 3 × 10 par jambe",
+"Pont fessier : 3 × 15",
+"Mollets : 3 × 15",
+"Crunch : 3 × 15"]],
+"Samedi":["Après-midi","Épaules + bras",[
+"Développé épaules : 3 × 10",
+"Élévations latérales : 3 × 12",
+"Oiseau : 2 × 12",
+"Curl biceps : 2 × 12",
+"Extensions triceps : 2 × 12"]],
+"Dimanche":["Repos","Récupération",[
+"Repos complet",
+"Préparer les repas",
+"Préparer les affaires de sport"]]
+};
+
+let selected="Lundi";
+let data=JSON.parse(localStorage.getItem("sport")||"{}");
+
+function save(){
+localStorage.setItem("sport",JSON.stringify(data));
+}
+
+function showDays(){
+document.getElementById("days").innerHTML=
+Object.keys(plan).map(d=>
+`<button class="${d===selected?'active':''}" onclick="selectDay('${d}')">${d.slice(0,3)}</button>`
+).join("");
+}
+
+function selectDay(d){
+selected=d;
+showDays();
+
+document.getElementById("dayTitle").textContent=
+d+" – "+plan[d][1];
+
+document.getElementById("time").textContent=
+plan[d][0];
+
+document.getElementById("tasks").innerHTML=
+plan[d][2].map((t,i)=>
+`<label class="task">
+<input type="checkbox" ${data[selected+i]?'checked':''}
+onchange="toggle('${selected+i}',this.checked)">
+${t}
+</label>`
+).join("");
+
+updateProgress();
+}
+
+function toggle(k,v){
+data[k]=v;
+save();
+updateProgress();
+}
+
+function updateProgress(){
+let total=plan[selected][2].length;
+let done=plan[selected][2].filter((_,i)=>data[selected+i]).length;
+
+document.getElementById("bar").style.width=
+done/total*100+"%";
+
+document.getElementById("count").textContent=
+done+" / "+total+" tâches réalisées";
+}
+
+const mealNames=[
+"Petit-déjeuner",
+"Déjeuner",
+"Collation",
+"Dîner",
+"Hydratation"
+];
+
+function renderMeals(){
+document.getElementById("meals").innerHTML=
+mealNames.map((m,i)=>
+`<label class="task">
+<input type="checkbox" ${data["meal"+i]?'checked':''}
+onchange="data['meal${i}']=this.checked;save()">
+${m}
+</label>`
+).join("");
+}
+
+function renderWeeks(){
+document.getElementById("weeks").innerHTML=
+Array.from({length:12},(_,i)=>
+`<label class="task">
+Semaine ${i+1}
+<input type="number" step=".1"
+placeholder="Poids en kg"
+value="${data['week'+i]||''}"
+onchange="data['week${i}']=this.value;save()">
+</label>`
+).join("");
+}
+
+function saveWeight(){
+let w=document.getElementById("weight").value;
+data.currentWeight=w;
+save();
+
+document.getElementById("weightMsg").textContent=
+"Poids enregistré : "+w+" kg";
+}
+
+document.getElementById("weight").value=
+data.currentWeight||59;
+
+document.getElementById("habits").innerHTML=
+[
+"Dormir 8 à 9 heures",
+"Manger suffisamment",
+"Boire régulièrement",
+"Bien récupérer"
+].map((x,i)=>
+`<label class="task">
+<input type="checkbox" ${data['habit'+i]?'checked':''}
+onchange="data['habit${i}']=this.checked;save()">
+${x}
+</label>`
+).join("");
+
+showDays();
+selectDay("Lundi");
+renderMeals();
+renderWeeks();
+</script>
+</body>
+</html>
