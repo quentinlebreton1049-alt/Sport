@@ -17,26 +17,18 @@
  --border:#dfd0ad;
 }
 body{
- margin:0;
- color:var(--black);
+ margin:0;color:var(--black);
  font-family:Georgia,'Times New Roman',serif;
- background:#fffefa;
- min-height:100vh;
+ background:#fffefa;min-height:100vh;
 }
 body:before{
- content:"";
- position:fixed;
- inset:0;
- z-index:-1;
- pointer-events:none;
- opacity:.7;
+ content:"";position:fixed;inset:0;z-index:-1;
+ pointer-events:none;opacity:.7;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-100 120 C100 160 120 40 280 90 S460 190 590 120 S800 20 950 100 S1100 170 1300 70' stroke='%23c19a55' stroke-width='2' opacity='.5'/%3E%3Cpath d='M-100 125 C100 165 120 45 280 95 S460 195 590 125 S800 25 950 105 S1100 175 1300 75' stroke='%23e3c991' stroke-width='5' opacity='.4'/%3E%3Cpath d='M-100 570 C80 490 170 650 330 570 S520 450 680 530 S890 670 1040 550 S1200 500 1350 570' stroke='%23b58b43' stroke-width='2' opacity='.4'/%3E%3Cpath d='M250 -100 C300 80 220 160 310 300 S430 470 350 620 S250 790 310 1000' stroke='%23c09a55' stroke-width='2' opacity='.4'/%3E%3Cpath d='M850 -100 C780 100 900 190 820 330 S720 510 850 660 S940 850 880 1000' stroke='%23b58b43' stroke-width='2' opacity='.4'/%3E%3Cpath d='M700 760 C850 700 920 800 1050 740 S1200 680 1300 730' stroke='%23c19a55' stroke-width='2' opacity='.4'/%3E%3C/g%3E%3C/svg%3E");
- background-size:cover;
- background-position:center;
+ background-size:cover;background-position:center;
 }
 header{
- text-align:center;
- padding:30px 15px 20px;
+ text-align:center;padding:30px 15px 20px;
  border-bottom:1px solid var(--border);
  background:rgba(255,255,255,.85);
 }
@@ -46,10 +38,8 @@ main{max-width:900px;margin:auto;padding:20px 14px 50px}
 .section-title{text-align:center;font-size:23px;font-weight:normal;margin:20px 0 5px}
 .calendar{display:flex;flex-direction:column;gap:15px}
 .week{
- background:rgba(255,255,255,.9);
- border:1px solid var(--border);
- border-radius:13px;
- padding:15px;
+ background:rgba(255,255,255,.9);border:1px solid var(--border);
+ border-radius:13px;padding:15px;
  box-shadow:0 4px 15px rgba(80,65,35,.07);
 }
 .week-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
@@ -58,7 +48,8 @@ main{max-width:900px;margin:auto;padding:20px 14px 50px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .day{
  border:1px solid #e6dfd1;background:#fffefa;color:var(--black);
- border-radius:9px;min-width:0;padding:11px 2px;cursor:pointer;text-align:center;
+ border-radius:9px;min-width:0;padding:11px 2px;
+ cursor:pointer;text-align:center;
 }
 .day strong{display:block;font-size:13px;font-weight:normal}
 .day small{display:block;font-family:Arial,sans-serif;font-size:9px;color:var(--grey);margin-top:5px}
@@ -66,7 +57,6 @@ main{max-width:900px;margin:auto;padding:20px 14px 50px}
 .day.active small{color:var(--gold-light)}
 .day.completed{background:#f3ecdc;border-color:var(--gold)}
 .day.completed small{color:#94733d}
-.day.locked{opacity:.35;cursor:not-allowed;background:#e9e6df}
 .day.selected{outline:2px solid var(--gold);outline-offset:2px}
 #session{
  display:none;margin-top:25px;background:rgba(255,255,255,.96);
@@ -113,6 +103,25 @@ input[type=number],textarea,select{
 #final{display:none;text-align:center;padding:25px;background:white;border:1px solid var(--gold);border-radius:13px;margin-top:25px}
 .progress{height:5px;background:#e9e2d5;border-radius:10px;margin:10px 0;overflow:hidden}
 .progress-bar{height:100%;background:var(--gold);width:0%;transition:width .3s}
+
+.modal{
+ display:none;position:fixed;inset:0;z-index:10;
+ background:rgba(30,27,22,.55);
+ align-items:center;justify-content:center;padding:20px;
+}
+.modal-box{
+ width:100%;max-width:380px;background:#fffefa;
+ border:1px solid var(--gold);border-radius:13px;
+ padding:22px;text-align:center;
+ box-shadow:0 10px 40px rgba(0,0,0,.2);
+}
+.modal-box h2{font-weight:normal;font-size:21px}
+.modal-box p{font:13px Arial,sans-serif;line-height:1.6;color:var(--grey)}
+.modal-actions{display:flex;gap:10px;margin-top:18px}
+.modal-actions button{flex:1;padding:12px;border-radius:7px;cursor:pointer}
+.cancel-button{background:white;border:1px solid var(--border);color:var(--black)}
+.confirm-button{background:#8b3434;border:1px solid #8b3434;color:white}
+
 @media(max-width:480px){
  h1{font-size:26px}
  .week{padding:10px}
@@ -130,7 +139,7 @@ input[type=number],textarea,select{
  <h1>Mon programme</h1>
  <div class="gold-line"></div>
  <div style="font-size:12px;color:#77736b">PROGRAMME PERSONNEL · 12 SEMAINES</div>
- <button class="reset-button" onclick="resetProgram()">RÉINITIALISER LE PROGRAMME</button>
+ <button class="reset-button" onclick="showResetModal()">RÉINITIALISER LE PROGRAMME</button>
 </header>
 
 <main>
@@ -172,7 +181,7 @@ input[type=number],textarea,select{
 
  <div class="review" id="review">
   <h3 class="content-title">Bilan de la semaine</h3>
-  <p style="font-size:12px;color:#77736b">Fais le point sur ta semaine avant de débloquer la suivante.</p>
+  <p style="font-size:12px;color:#77736b">Fais le point sur ta semaine avant de la valider.</p>
   <label>Poids (facultatif)</label>
   <input type="number" id="weight" step=".1" placeholder="Facultatif">
   <label>Comment s'est passée ta semaine ?</label>
@@ -185,7 +194,7 @@ input[type=number],textarea,select{
   </select>
   <label>Mes remarques</label>
   <textarea id="notes" rows="3" placeholder="Mes progrès, mes sensations, mes difficultés..."></textarea>
-  <button class="button" onclick="finishWeek()">TERMINER LA SEMAINE</button>
+  <button class="button" onclick="finishWeek()">VALIDER LA SEMAINE</button>
   <p id="reviewMessage" style="font-size:12px;text-align:center;color:#94733d"></p>
  </div>
 </section>
@@ -198,22 +207,26 @@ input[type=number],textarea,select{
 </section>
 </main>
 
+<div class="modal" id="resetModal">
+ <div class="modal-box">
+  <h2>Réinitialiser le programme ?</h2>
+  <p>Cette action effacera toutes les journées cochées, les semaines validées et les bilans enregistrés. Cette action est définitive.</p>
+  <div class="modal-actions">
+   <button class="cancel-button" onclick="hideResetModal()">Annuler</button>
+   <button class="confirm-button" onclick="resetProgram()">Réinitialiser</button>
+  </div>
+ </div>
+</div>
+
 <script>
 const days=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
-
-/*
-Les charges ne sont pas imposées automatiquement.
-Elles doivent être choisies avec un encadrant selon l'exercice
-et la maîtrise technique. La progression du programme porte
-sur les séries et les répétitions.
-*/
 
 const sessions=[
 {
  title:"Pectoraux + triceps",
  time:"20h15 – 21h05",
  type:"Haut du corps",
- advice:"Garde le dos stable et contrôle chaque répétition. Arrête si un mouvement provoque une douleur.",
+ advice:"Échauffe les épaules et les bras avant la séance. Garde le dos stable et contrôle chaque répétition.",
  ex:[
   {name:"Développé couché avec haltères au sol",kind:"haltères",desc:"Allongé sur le dos, un haltère dans chaque main. Pousse les haltères vers le plafond puis redescends lentement.",search:"Dumbbell floor press"},
   {name:"Pompes classiques",kind:"corps",desc:"Mains au sol légèrement plus larges que les épaules. Garde le corps aligné et rapproche la poitrine du sol.",search:"Push up exercise"},
@@ -222,14 +235,16 @@ const sessions=[
  ]
 },
 {
- title:"Tennis + mobilité",
+ title:"Tennis + abdominaux",
  time:"16h45 – 17h15",
- type:"Activité légère",
- advice:"Le tennis est l'activité principale du jour. La mobilité doit rester douce.",
+ type:"Mobilité + tronc",
+ advice:"Le tennis est l'activité principale du jour. Fais les exercices de gainage tranquillement, sans chercher à battre un record.",
  ex:[
-  {name:"Cercles d'épaules",kind:"corps",desc:"Effectue des cercles lents avec les épaules vers l'avant puis vers l'arrière.",search:"Shoulder circles mobility"},
-  {name:"Dead bug",kind:"corps",desc:"Allongé sur le dos, tends lentement un bras et la jambe opposée en gardant le bas du dos stable.",search:"Dead bug exercise"},
-  {name:"Mobilité des hanches",kind:"corps",desc:"Effectue des mouvements contrôlés pour mobiliser les hanches sans forcer.",search:"Hip mobility routine"},
+  {name:"Cercles d'épaules",kind:"mobilite",desc:"Effectue des cercles lents avec les épaules vers l'avant puis vers l'arrière.",search:"Shoulder circles mobility"},
+  {name:"Dead bug",kind:"abdos",desc:"Allongé sur le dos, tends lentement un bras et la jambe opposée en gardant le bas du dos stable.",search:"Dead bug exercise"},
+  {name:"Gainage ventral",kind:"abdos",desc:"En appui sur les avant-bras et les pointes de pieds, garde le corps aligné sans creuser le dos.",search:"Forearm plank exercise"},
+  {name:"Gainage latéral",kind:"abdos",desc:"En appui sur un avant-bras et le côté du pied, garde le bassin aligné. Fais les deux côtés.",search:"Side plank exercise"},
+  {name:"Mobilité des hanches",kind:"mobilite",desc:"Effectue des mouvements contrôlés pour mobiliser les hanches sans forcer.",search:"Hip mobility routine"},
   {name:"Tennis",kind:"sport",desc:"Séance de tennis habituelle.",search:""}
  ]
 },
@@ -237,13 +252,14 @@ const sessions=[
  title:"Dos + biceps",
  time:"14h30 – 15h30",
  type:"Haut du corps",
- advice:"Garde le dos droit et évite de donner de l'élan avec le corps.",
+ advice:"Garde le dos droit et évite de donner de l'élan avec le corps. Pour les tractions, réalise des répétitions propres et garde une marge avant l'épuisement.",
  ex:[
+  {name:"Tractions pronation",kind:"tractions",desc:"Mains sur la barre, paumes vers l'avant. Tire ton corps jusqu'à ce que le menton dépasse la barre, puis redescends de façon contrôlée.",search:"Pull up pronated grip exercise"},
   {name:"Rowing un bras avec haltère",kind:"haltère",desc:"Une main en appui sur un support stable. Tire l'haltère vers la hanche en gardant le dos droit.",search:"One arm dumbbell row"},
-  {name:"Oiseau avec haltères",kind:"haltères",desc:"Buste légèrement penché, bras presque tendus. Écarte les bras sur les côtés avec une charge très légère.",search:"Dumbbell reverse fly"},
+  {name:"Oiseau avec haltères",kind:"haltères",desc:"Buste légèrement penché, bras presque tendus. Écarte les bras sur les côtés avec une charge adaptée.",search:"Dumbbell reverse fly"},
   {name:"Curl biceps avec haltères",kind:"haltères",desc:"Bras le long du corps, paumes vers l'avant. Plie les coudes sans balancer le buste.",search:"Dumbbell biceps curl"},
   {name:"Curl marteau",kind:"haltères",desc:"Même mouvement que le curl classique, mais les paumes restent face à face.",search:"Dumbbell hammer curl"},
-  {name:"Bird-dog",kind:"corps",desc:"À quatre pattes, tends le bras et la jambe opposés en gardant le bassin stable.",search:"Bird dog exercise"}
+  {name:"Bird-dog",kind:"abdos",desc:"À quatre pattes, tends le bras et la jambe opposés en gardant le bassin stable.",search:"Bird dog exercise"}
  ]
 },
 {
@@ -253,11 +269,11 @@ const sessions=[
  advice:"Suis les consignes de ton encadrant. Pas de musculation supplémentaire nécessaire.",
  ex:[
   {name:"Séance SSA",kind:"sport",desc:"Suivre le programme et les consignes de l'encadrant.",search:""},
-  {name:"Retour au calme",kind:"corps",desc:"Quelques minutes de marche et de mobilité douce.",search:""}
+  {name:"Retour au calme",kind:"mobilite",desc:"Quelques minutes de marche et de mobilité douce.",search:"Gentle cool down routine"}
  ]
 },
 {
- title:"Jambes + tronc",
+ title:"Jambes + abdominaux",
  time:"19h – 20h",
  type:"Bas du corps",
  advice:"Effectue les mouvements lentement. Ne cherche pas à augmenter la charge si la technique n'est pas maîtrisée.",
@@ -266,27 +282,33 @@ const sessions=[
   {name:"Soulevé de terre roumain avec haltères",kind:"haltères",desc:"Haltères devant les cuisses, genoux légèrement fléchis. Recule les hanches en gardant le dos neutre, puis redresse-toi.",search:"Dumbbell Romanian deadlift"},
   {name:"Fentes arrière au poids du corps",kind:"corps",desc:"Recule un pied, fléchis les deux genoux dans une amplitude confortable, puis reviens debout.",search:"Reverse lunge exercise"},
   {name:"Pont fessier",kind:"corps",desc:"Allongé sur le dos, pieds au sol. Pousse dans les pieds pour soulever le bassin puis redescends.",search:"Glute bridge exercise"},
-  {name:"Montées sur pointes",kind:"corps",desc:"Debout, monte sur la pointe des pieds puis redescends lentement.",search:"Standing calf raise"}
+  {name:"Montées sur pointes",kind:"corps",desc:"Debout, monte sur la pointe des pieds puis redescends lentement.",search:"Standing calf raise"},
+  {name:"Crunch inversé",kind:"abdos",desc:"Allongé sur le dos, genoux pliés. Ramène doucement les genoux vers la poitrine en décollant légèrement le bassin, puis redescends.",search:"Reverse crunch exercise"}
  ]
 },
 {
- title:"Natation",
- time:"Matin",
+ title:"Natation + épaules et bras",
+ time:"Matin + après-midi",
+ type:"Natation + musculation",
+ advice:"Le matin, fais ta séance de natation habituelle. L'après-midi, réalise la séance épaules et bras à intensité modérée. Garde une bonne technique et ne force pas si tu ressens une fatigue importante après la piscine.",
+ ex:[
+  {name:"Natation",kind:"sport",desc:"Séance de natation habituelle. Adapte l'intensité à ton énergie et aux consignes de l'encadrant.",search:""},
+  {name:"Développé épaules avec haltères",kind:"haltères",desc:"Assis ou debout, tiens les haltères à hauteur des épaules. Pousse vers le haut sans cambrer le dos, puis redescends lentement.",search:"Dumbbell shoulder press"},
+  {name:"Élévations latérales avec haltères",kind:"haltères",desc:"Debout, bras légèrement fléchis. Lève les haltères sur les côtés jusqu'à hauteur confortable, puis redescends doucement.",search:"Dumbbell lateral raise"},
+  {name:"Curl biceps avec haltères",kind:"haltères",desc:"Bras le long du corps, plie les coudes pour remonter les haltères sans balancer le buste. Garde une charge légère si tes bras sont encore fatigués de mercredi.",search:"Dumbbell biceps curl"},
+  {name:"Extension triceps avec haltère",kind:"haltère",desc:"Tiens un haltère à deux mains au-dessus de la tête. Plie les coudes puis tends les bras sans cambrer le dos.",search:"Overhead dumbbell triceps extension"},
+  {name:"Mobilité douce",kind:"mobilite",desc:"Quelques mouvements tranquilles pour relâcher les épaules et les bras.",search:"Gentle shoulder mobility routine"}
+ ]
+},
+{
+ title:"Course à pied + récupération",
+ time:"30 à 45 minutes",
  type:"Endurance",
- advice:"La natation est ton activité principale. Adapte la séance à ton énergie et aux consignes données.",
+ advice:"Cours à une allure confortable qui te permet de parler. La séance doit rester agréable, sans chercher la vitesse. Si tu es fatigué après la semaine ou si tu ressens une douleur, remplace la course par du repos.",
  ex:[
-  {name:"Natation",kind:"sport",desc:"Séance selon ton programme habituel et les consignes de l'encadrant.",search:""},
-  {name:"Mobilité douce",kind:"corps",desc:"Quelques mouvements tranquilles après la séance si tu en as envie.",search:"Gentle mobility routine"}
- ]
-},
-{
- title:"Repos",
- time:"Toute la journée",
- type:"Récupération",
- advice:"Le repos fait partie du programme. Il n'est pas nécessaire de faire une séance de remplacement.",
- ex:[
-  {name:"Repos",kind:"repos",desc:"Récupération et activités habituelles.",search:""},
-  {name:"Préparer la semaine",kind:"repos",desc:"Organiser tranquillement tes affaires et ton planning.",search:""}
+  {name:"Course à pied",kind:"sport",desc:"30 à 45 minutes à allure tranquille. Tu dois pouvoir tenir une conversation pendant la course. Adapte la durée à ton énergie.",search:"Easy running beginner"},
+  {name:"Retour au calme",kind:"mobilite",desc:"Marche quelques minutes après la course et fais quelques mouvements doux si tu en ressens le besoin.",search:"Running cool down routine"},
+  {name:"Récupération",kind:"repos",desc:"Hydrate-toi, mange suffisamment et prends le temps de récupérer.",search:""}
  ]
 }
 ];
@@ -327,13 +349,14 @@ const foods=[
 ["Avant piscine","Fruit ou tartine si besoin."],
 ["Après piscine","Pain, œufs ou yaourt et fruit."],
 ["Déjeuner","Pâtes, viande, tofu ou lentilles et légumes."],
-["Collation","Smoothie maison ou yaourt et tartines."],
+["Avant musculation","Une collation habituelle si tu as faim."],
 ["Dîner","Poisson ou tofu, pommes de terre et légumes."]
 ],
 [
 ["Petit-déjeuner","Pain, œufs ou yaourt et fruit."],
+["Avant la course","Fruit ou tartine si tu en ressens le besoin."],
+["Après la course","Un repas ou une collation complète selon l'heure et ta faim."],
 ["Déjeuner","Poulet ou tofu, riz et légumes."],
-["Collation","Fromage blanc et fruits."],
 ["Dîner","Omelette ou légumineuses, pain complet et salade."]
 ]
 ];
@@ -366,17 +389,6 @@ function getDay(w,d){
  return data.days[k];
 }
 
-function isWeekUnlocked(w){
- if(w===1)return true;
- return !!data.weeks[w-1];
-}
-
-function isDayUnlocked(w,d){
- if(!isWeekUnlocked(w))return false;
- if(d===0)return true;
- return !!getDay(w,d-1).done;
-}
-
 function weekDone(w){
  return days.every((_,d)=>getDay(w,d).done);
 }
@@ -386,20 +398,20 @@ function getProgression(){
   return {
    title:"Semaines 1 à 4 — Apprentissage",
    sets:2,reps:"8 à 10 répétitions",
-   note:"Apprends les mouvements avec une résistance faible ou sans charge. La priorité est la technique."
+   note:"Apprends les mouvements avec une résistance adaptée. La priorité est la technique."
   };
  }
  if(currentWeek<=8){
   return {
    title:"Semaines 5 à 8 — Consolidation",
    sets:2,reps:"10 à 12 répétitions",
-   note:"Garde une exécution contrôlée. Tu peux progresser uniquement si les mouvements sont bien maîtrisés."
+   note:"Garde une exécution contrôlée. Progresse seulement si les mouvements sont bien maîtrisés."
   };
  }
  return {
   title:"Semaines 9 à 12 — Progression",
   sets:3,reps:"8 à 12 répétitions",
-  note:"Une troisième série peut être ajoutée si tu récupères bien et que la technique reste correcte."
+  note:"Une série supplémentaire peut être ajoutée si tu récupères bien et que la technique reste correcte."
  };
 }
 
@@ -410,7 +422,7 @@ function renderCalendar(){
 
  for(let w=1;w<=12;w++){
   if(data.weeks[w])total++;
-  const unlocked=isWeekUnlocked(w);
+
   const container=document.createElement("div");
   container.className="week";
 
@@ -419,7 +431,7 @@ function renderCalendar(){
   heading.innerHTML=`
    <h3>Semaine ${w}</h3>
    <span class="week-status">
-   ${data.weeks[w]?"TERMINÉE ✓":unlocked?"EN COURS":"🔒 VERROUILLÉE"}
+   ${data.weeks[w]?"VALIDÉE ✓":weekDone(w)?"À VALIDER":"À FAIRE"}
    </span>`;
   container.appendChild(heading);
 
@@ -431,19 +443,13 @@ function renderCalendar(){
    btn.className="day";
    const dayData=getDay(w,d);
 
-   if(!unlocked || !isDayUnlocked(w,d)){
-    btn.classList.add("locked");
-    btn.disabled=true;
-   }else{
-    btn.classList.add("active");
-   }
-
+   btn.classList.add("active");
    if(dayData.done)btn.classList.add("completed");
    if(w===currentWeek && d===currentDay)btn.classList.add("selected");
 
    btn.innerHTML=`
     <strong>${name.slice(0,3)}</strong>
-    <small>${dayData.done?"✓":(!isDayUnlocked(w,d)?"🔒":d+1)}</small>`;
+    <small>${dayData.done?"✓":d+1}</small>`;
 
    btn.onclick=()=>openDay(w,d);
    grid.appendChild(btn);
@@ -454,11 +460,10 @@ function renderCalendar(){
  }
 
  document.getElementById("globalProgress").style.width=(total/12*100)+"%";
- document.getElementById("progressText").textContent=total+" / 12 SEMAINES TERMINÉES";
+ document.getElementById("progressText").textContent=total+" / 12 SEMAINES VALIDÉES";
 }
 
 function openDay(w,d){
- if(!isDayUnlocked(w,d))return;
  currentWeek=w;
  currentDay=d;
  renderCalendar();
@@ -483,12 +488,27 @@ function renderSession(){
 
  document.getElementById("exercises").innerHTML=s.ex.map((ex,i)=>{
   let details="";
-  if(ex.kind==="haltère" || ex.kind==="haltères"){
-   details=`<small>Charge : légère, à faire valider avec un encadrant. Ne l'augmente que lorsque le mouvement est parfaitement maîtrisé.</small>`;
+  let dosage="";
+
+  if(["haltère","haltères"].includes(ex.kind)){
+   details="<small>Choisis une charge que tu maîtrises sans perdre ta technique. Pas besoin de forcer ni d'augmenter systématiquement.</small>";
+   dosage=`<small>${p.sets} séries · ${p.reps}</small>`;
+  }else if(ex.kind==="tractions"){
+   dosage=`<small>3 séries · 4 à 8 répétitions propres, en gardant une marge avant l'épuisement.</small>`;
+  }else if(ex.kind==="abdos"){
+   dosage=`<small>${p.sets} séries · ${ex.name==="Gainage ventral"||ex.name==="Gainage latéral"?"15 à 30 secondes":"8 à 12 répétitions contrôlées"}</small>`;
+  }else if(["corps"].includes(ex.kind)){
+   dosage=`<small>${p.sets} séries · ${p.reps}</small>`;
   }
+
+  if(ex.name==="Course à pied"){
+   dosage="<small>30 à 45 minutes à allure confortable.</small>";
+  }
+
   let link=ex.search
-   ?`<a class="exercise-link" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(ex.search)}">Voir le mouvement</a>`
+   ?`<a class="exercise-link" href="https://www.google.com/search?q=${encodeURIComponent(ex.search)}">Voir le mouvement</a>`
    :"";
+
   return `
    <div class="exercise-card">
     <div class="exercise-top">
@@ -497,9 +517,7 @@ function renderSession(){
      <div class="exercise-details">
       <strong>${ex.name}</strong>
       <small>${ex.desc}</small>
-      ${ex.kind==="haltère" || ex.kind==="haltères"
-       ?`<small>${p.sets} séries · ${p.reps}</small>`
-       :""}
+      ${dosage}
       ${details}
       ${link}
      </div>
@@ -527,6 +545,7 @@ function renderSession(){
 
  document.getElementById("review").style.display=
   currentDay===6 && weekDone(currentWeek)?"block":"none";
+
  loadReview();
 }
 
@@ -544,7 +563,7 @@ function validateDay(){
 
  document.getElementById("dayMessage").textContent=
   currentDay<6
-  ?"Journée validée ! Le prochain jour est maintenant disponible."
+  ?"Journée validée ! Tu peux passer à une autre journée quand tu veux."
   :"Bravo ! Ta semaine est prête pour son bilan.";
 }
 
@@ -557,7 +576,7 @@ function loadReview(){
 
 function finishWeek(){
  if(!weekDone(currentWeek)){
-  document.getElementById("reviewMessage").textContent="Termine d'abord les 7 journées.";
+  document.getElementById("reviewMessage").textContent="Valide d'abord les 7 journées de cette semaine.";
   return;
  }
 
@@ -575,7 +594,7 @@ function finishWeek(){
   showFinal();
  }else{
   document.getElementById("reviewMessage").textContent=
-   "SEMAINE VALIDÉE ✓ La semaine suivante est débloquée.";
+   "SEMAINE VALIDÉE ✓ Tu peux continuer quand tu le souhaites.";
  }
 }
 
@@ -585,7 +604,7 @@ function showFinal(){
 
  document.getElementById("final").style.display="block";
  document.getElementById("finalStats").textContent=
-  completed+" semaines terminées sur 12. Tu as franchi une première étape de ton parcours sportif.";
+  completed+" semaines validées sur 12. Tu as franchi une première étape de ton parcours sportif.";
 
  document.getElementById("final").scrollIntoView({behavior:"smooth"});
 }
@@ -600,12 +619,16 @@ function exportData(){
  URL.revokeObjectURL(url);
 }
 
-function resetProgram(){
- const confirmation=confirm(
-  "Attention : cette action va effacer toutes les journées cochées, les semaines terminées et les bilans enregistrés. Veux-tu vraiment tout réinitialiser ?"
- );
- if(!confirmation)return;
+function showResetModal(){
+ document.getElementById("resetModal").style.display="flex";
+}
 
+function hideResetModal(){
+ document.getElementById("resetModal").style.display="none";
+}
+
+function resetProgram(){
+ hideResetModal();
  localStorage.removeItem("athena12");
  data={days:{},weeks:{},reviews:{}};
  currentWeek=1;
